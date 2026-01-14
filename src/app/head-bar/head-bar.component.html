@@ -1,0 +1,25 @@
+<nav class="navbar sticky-top navbar-expand-lg">
+    <div class="container-fluid px-4">
+        <!-- Brand -->
+        <a class="navbar-brand d-flex align-items-center gap-3" routerLink="/">
+            <!-- Logo Placeholder -->
+            <div class="logo-box">
+                <span style="font-size: 1.5rem;">📚</span>
+            </div>
+            <div class="d-flex flex-column">
+                <span class="brand-text">IHEC Open Library</span>
+                <span
+                    style="color: #ffb74d; font-size: 0.75rem; font-family: 'Roboto', sans-serif; letter-spacing: 1px; text-transform: uppercase;">Welcome
+                    to your library</span>
+            </div>
+        </a>
+
+        <!-- Right Actions -->
+        <div class="d-flex align-items-center ms-auto">
+            <button class="btn wishlist-btn d-flex align-items-center gap-2" routerLink="/wishlist">
+                Wishlist
+                <span class="badge bg-white text-dark rounded-pill">{{ wishlistCount }}</span>
+            </button>
+        </div>
+    </div>
+</nav>

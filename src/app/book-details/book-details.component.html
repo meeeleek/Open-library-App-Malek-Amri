@@ -1,0 +1,75 @@
+<div class="container py-5 mt-5" *ngIf="book">
+    <!-- Back Action -->
+    <button class="btn btn-outline-warning mb-4 rounded-pill px-4" (click)="goBack()">
+        &larr; Back to Browse
+    </button>
+
+    <div class="row gx-5 align-items-start">
+
+        <!-- Left Col: Poster Image -->
+        <div class="col-md-5 mb-4 mb-md-0">
+            <div class="poster-wrapper shadow-lg">
+                <img *ngIf="book.cover_id" [src]="'https://covers.openlibrary.org/b/id/' + book.cover_id + '-L.jpg'"
+                    class="img-fluid rounded-3 w-100" [alt]="book.title" style="box-shadow: 0 0 20px rgba(0,0,0,0.5);">
+
+                <div *ngIf="!book.cover_id"
+                    class="p-5 bg-dark text-secondary text-center rounded-3 border border-secondary">
+                    <span class="display-4">🎬</span><br>No Poster Available
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Col: Movie Details -->
+        <div class="col-md-7 text-white">
+            <h1 class="display-3 fw-bold mb-2" style="font-family: 'Montserrat', sans-serif;">{{ book.title }}</h1>
+
+            <h3 *ngIf="book.subtitle" class="text-secondary fw-light mb-4">{{ book.subtitle }}</h3>
+
+            <div class="d-flex align-items-center gap-3 mb-5">
+                <span class="badge bg-warning text-dark fs-6 px-3 py-2">HD</span>
+                <span class="text-warning fs-5 fw-bold" *ngIf="book.first_publish_year">{{ book.first_publish_year
+                    }}</span>
+                <span class="text-secondary border-start ps-3 border-secondary">Adventure, Sci-Fi (Genre
+                    Placeholder)</span>
+            </div>
+
+            <!-- Description Section -->
+            <div class="description-box p-4 rounded-3"
+                style="background: rgba(255,255,255,0.05); border-left: 4px solid #ffc107;">
+                <h4 class="text-warning mb-3">Synopsis</h4>
+                <div class="lead" style="font-size: 1.1rem; line-height: 1.8; color: #e0e0e0;">
+                    <p *ngIf="book.description?.value">{{ book.description.value }}</p>
+                    <p *ngIf="!book.description?.value && book.description">{{ book.description }}</p>
+                    <p *ngIf="!book.description" class="fst-italic text-muted">No synopsis available for this title.</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <!-- Action Buttons -->
+            <div class="mt-5 d-flex gap-3">
+                <button class="btn btn-warning btn-lg px-5 rounded-pill fw-bold">Reading Now</button>
+                <button class="btn btn-lg px-5 rounded-pill fw-bold transition-all"
+                    [ngClass]="isInWishlist ? 'btn-success text-white' : 'btn-outline-light'"
+                    (click)="toggleWishlist()">
+                    {{ isInWishlist ? '✓ In Playlist' : '+ Playlist' }}
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Loading State -->
+<div *ngIf="!book && !error" class="d-flex justify-content-center align-items-center vh-100">
+    <div class="spinner-grow text-warning" role="status" style="width: 3rem; height: 3rem;">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+</div>
+
+<!-- Error State -->
+<div *ngIf="error" class="container mt-5 text-center">
+    <div class="alert alert-danger bg-transparent text-danger border-danger">
+        {{ error }}
+    </div>
+    <button class="btn btn-outline-light mt-3" (click)="goBack()">Return Home</button>
+</div>

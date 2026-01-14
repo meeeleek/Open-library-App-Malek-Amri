@@ -1,0 +1,15 @@
+<div class="search-container">
+    <div class="search-card">
+        <!-- Unified Search Form -->
+        <form [formGroup]="searchForm" class="search-form" (ngSubmit)="$event.preventDefault()">
+            <div class="input-group">
+                <input type="text" formControlName="query" placeholder="search..." class="modern-input"
+                    (keyup.enter)="onSearch()">
+
+                <button type="button" class="btn-search" (click)="onSearch()">
+                    <span class="icon">🔍</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

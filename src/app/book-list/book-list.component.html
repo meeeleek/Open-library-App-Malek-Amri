@@ -1,0 +1,22 @@
+<app-head-bar></app-head-bar>
+<app-search-bar (titleSearch)="onTitleSearch($event)" (yearSearch)="onYearSearch($event)"></app-search-bar>
+
+<div class="content">
+    <div *ngIf="loading" class="spinner-container">
+        <div class="spinner">Chargement...</div>
+    </div>
+
+    <div *ngIf="!loading" class="book-grid">
+        <div *ngFor="let book of booksList" class="book-card" (click)="onBookClick(book)">
+            <div class="cover-container">
+                <img *ngIf="book.cover_id" [src]="'https://covers.openlibrary.org/b/id/' + book.cover_id + '-M.jpg'"
+                    [alt]="book.title">
+                <div *ngIf="!book.cover_id" class="no-cover">Pas de couverture</div>
+            </div>
+            <div class="book-info">
+                <h3>{{ book.title }}</h3>
+                <p class="author" *ngIf="book.first_publish_year">Année: {{ book.first_publish_year }}</p>
+            </div>
+        </div>
+    </div>
+</div>

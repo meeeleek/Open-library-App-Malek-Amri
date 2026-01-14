@@ -1,0 +1,67 @@
+/* Band Container */
+.search-container {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1rem;
+    background-color: #10141f;
+    /* Same navy as header */
+    margin-bottom: 2rem;
+}
+
+/* White Pill Wrapper */
+.input-group {
+    width: 600px;
+    background: white;
+    border-radius: 50px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Input Field */
+.modern-input {
+    flex: 1;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    font-size: 1.1rem;
+    color: #555;
+    background: transparent;
+    outline: none;
+}
+
+.modern-input::placeholder {
+    color: #999;
+}
+
+/* Orange Search Button */
+.btn-search {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #ff9800;
+    /* --primary-orange */
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-right: 2px;
+    color: white;
+    transition: transform 0.2s;
+    padding: 0;
+}
+
+.btn-search:hover {
+    transform: scale(1.05);
+}
+
+.icon {
+    font-size: 1.2rem;
+}
+
+/* Hide unused elements */
+.filter-tabs,
+.btn-reset {
+    display: none !important;
+}

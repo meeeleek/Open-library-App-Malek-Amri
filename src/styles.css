@@ -1,0 +1,44 @@
+/* Exact Movie App 2025 Theme */
+:root {
+    --bg-page: #000000;
+    /* Black background for contrast */
+    --bg-header: #10141f;
+    /* Deep Navy Header */
+    --bg-footer: #162032;
+    /* Card Footer Blue */
+
+    --primary-gold: #ffb74d;
+    /* Text Gold */
+    --primary-orange: #ff9800;
+    /* Button Orange */
+
+    --text-white: #ffffff;
+    --font-serif: 'Georgia', 'Playfair Display', serif;
+
+    --card-radius: 12px;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-white);
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-page);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-orange);
+}
